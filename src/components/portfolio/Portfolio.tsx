@@ -29,12 +29,12 @@ function Header() {
             <li key={n.id}><a href={`#${n.id}`} className="rounded-md px-3 py-2 text-sm text-navy-foreground/80 transition-colors hover:bg-navy-foreground/10 hover:text-navy-foreground">{n.label}</a></li>
           ))}
         </ul>
-        <button className="rounded-md p-2 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <button type="button" aria-controls="mobile-menu" className="rounded-md p-2 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </nav>
       {open && (
-        <ul className="border-t border-navy-foreground/10 px-5 pb-4 lg:hidden">
+        <ul id="mobile-menu" className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-navy-foreground/10 px-5 pb-4 lg:hidden">
           {navItems.map((n) => (
             <li key={n.id}><a href={`#${n.id}`} onClick={() => setOpen(false)} className="block rounded-md px-3 py-3 text-navy-foreground/90 hover:bg-navy-foreground/10">{n.label}</a></li>
           ))}
@@ -51,7 +51,7 @@ export function Portfolio() {
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-foreground">Skip to content</a>
       <Header />
-      <main id="main">
+      <main id="main" className="overflow-x-clip">
         <section id="home" aria-labelledby="home-title" className="bg-navy text-navy-foreground">
           <div className={`mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 md:grid-cols-[1.4fr_1fr] ${sectionPad}`}>
             <div>
@@ -164,7 +164,7 @@ export function Portfolio() {
               { icon: Linkedin, label: "LinkedIn", value: "https://www.linkedin.com/in/syeda-amna-6121653ab?utm_source=share_via&utm_content=profile&utm_medium=member_android", href: "https://www.linkedin.com/in/syeda-amna-6121653ab?utm_source=share_via&utm_content=profile&utm_medium=member_android" },
               { icon: Github, label: "GitHub", value: "https://github.com/Chirpiee", href: "https://github.com/Chirpiee" },
             ].map(({ icon: Icon, label, value, href }) => (
-              <a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className={`${card} flex items-center gap-4 transition-colors hover:border-primary`}>
+              <a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className={`${card} flex min-w-0 items-center gap-4 transition-colors hover:border-primary`}>
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground"><Icon className="h-5 w-5" aria-hidden /></span>
                 <span className="min-w-0"><span className="block font-semibold">{label}</span><span className="block truncate text-sm text-muted-foreground">{value}</span></span>
               </a>
