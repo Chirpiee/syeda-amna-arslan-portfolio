@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Menu, X, Shield, GraduationCap, BookOpen, Github, Linkedin, Mail, ArrowRight, Radar, Lock } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, X, Shield, GraduationCap, BookOpen, Github, Linkedin, Mail, ArrowRight, ArrowUp, Radar, Lock } from "lucide-react";
 import { profile, navItems, interests, skills, learning, projects } from "./data";
 
 const sectionPad = "py-20 sm:py-24";
@@ -41,6 +41,35 @@ function Header() {
         </ul>
       )}
     </header>
+  );
+}
+
+const BACK_TO_TOP_AFTER = 400;
+
+function BackToTop() {
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > BACK_TO_TOP_AFTER);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const toTop = () => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={toTop}
+      aria-label="Back to top"
+      className={`fixed bottom-5 right-5 z-50 grid h-12 w-12 place-items-center rounded-full border border-border bg-primary text-primary-foreground shadow-lg transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:bottom-8 sm:right-8 ${show ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"}`}
+    >
+      <ArrowUp className="h-5 w-5" aria-hidden />
+    </button>
   );
 }
 
@@ -172,6 +201,7 @@ export function Portfolio() {
           </div>
         </Section>
       </main>
+      <BackToTop />
       <footer className="bg-navy py-8 text-center text-sm text-navy-foreground/70">
         © {new Date().getFullYear()} {profile.name} · {profile.program} · <a href="#home" className="underline-offset-4 hover:underline">Back to top</a>
       </footer>
