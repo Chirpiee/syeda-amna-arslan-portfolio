@@ -2,7 +2,7 @@ export const profile = {
   name: "Syeda Amna Arslan",
   program: "BS Cyber Security",
   semester: "First Semester",
-  university: "[Your University Name]",
+  university: "Air University",
   intro:
     "A first-semester Cyber Security student learning how systems are attacked, defended and kept trustworthy — one concept, lab and project at a time.",
 };
@@ -17,7 +17,7 @@ export const navItems = [
   { id: "contact", label: "Contact" },
 ] as const;
 
-export const interests = ["Sports", "Art & Calligraphy", "Reading", "Literary Writing & Delivery"];
+export const interests = ["Sports", "Arts & Calligraphy", "Reading", "Literary Writing & Delivery"];
 
 export const skills = [
   { name: "E-commerce Skills", note: "Understanding online stores, customer flows and digital business tools." },

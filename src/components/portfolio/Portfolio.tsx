@@ -20,7 +20,7 @@ function Header() {
     <header className="sticky top-0 z-50 border-b border-navy-foreground/10 bg-navy/95 text-navy-foreground backdrop-blur">
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a href="#home" className="flex items-center gap-2 font-display text-lg font-bold">
-          <Shield className="h-5 w-5 text-accent" aria-hidden /> Amna Arslan
+          <Shield className="h-5 w-5 text-accent" aria-hidden /> Syeda Amna
         </a>
         <ul className="hidden gap-1 lg:flex">
           {navItems.map((n) => (
@@ -79,7 +79,7 @@ export function Portfolio() {
           <div className="grid gap-8 md:grid-cols-[1.5fr_1fr]">
             <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
               <p>I'm a first-semester BS Cyber Security student building a strong foundation in how digital systems work and how to keep them secure. I enjoy turning ideas into project concepts that solve real security problems.</p>
-              <p>Outside the classroom, I value creativity and discipline in equal measure — from the focus of calligraphy to the teamwork of sports. [Add a personal sentence about your goals here.]</p>
+              <p>Outside the classroom, I value creativity and discipline in equal measure — from the focus of calligraphy to the teamwork of sports.</p>
             </div>
             <div className={card}>
               <h3 className="font-display text-lg font-semibold">Interests</h3>
@@ -95,7 +95,7 @@ export function Portfolio() {
             <li className="relative">
               <span className="absolute -left-[2.6rem] grid h-8 w-8 place-items-center rounded-full bg-primary text-primary-foreground"><GraduationCap className="h-4 w-4" aria-hidden /></span>
               <div className={card}>
-                <p className="text-sm font-medium text-primary">[Start year] – Present</p>
+                <p className="text-sm font-medium text-primary">[September 2026] – Present</p>
                 <h3 className="mt-1 font-display text-xl font-semibold">{profile.program}</h3>
                 <p className="text-muted-foreground">{profile.university} · {profile.semester}</p>
               </div>
@@ -103,9 +103,9 @@ export function Portfolio() {
             <li className="relative mt-6">
               <span className="absolute -left-[2.6rem] grid h-8 w-8 place-items-center rounded-full bg-secondary text-secondary-foreground ring-2 ring-primary/30"><BookOpen className="h-4 w-4" aria-hidden /></span>
               <div className={card}>
-                <p className="text-sm font-medium text-primary">[Year]</p>
-                <h3 className="mt-1 font-display text-xl font-semibold">[Previous qualification, e.g. Intermediate / A-Levels]</h3>
-                <p className="text-muted-foreground">[School or college name]</p>
+                <p className="text-sm font-medium text-primary">[2024-2026]</p>
+                <h3 className="mt-1 font-display text-xl font-semibold">FSC (ICS)</h3>
+                <p className="text-muted-foreground">Scienta Vision College</p>
               </div>
             </li>
           </ol>
@@ -121,7 +121,7 @@ export function Portfolio() {
             ))}
           </div>
           <div className="mt-8 rounded-xl bg-secondary/60 p-6">
-            <h3 className="font-display font-semibold">Core coursework I'm exploring <span className="font-normal text-muted-foreground">(placeholder — edit to match your courses)</span></h3>
+            <h3 className="font-display font-semibold">Core coursework I'm exploring</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {learning.map((l) => <li key={l} className="rounded-md border border-border bg-card px-3 py-1.5 text-sm">{l}</li>)}
             </ul>
@@ -146,7 +146,7 @@ export function Portfolio() {
                     <ul className="mt-5 flex flex-wrap gap-2">
                       {p.tags.map((t) => <li key={t} className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">{t}</li>)}
                     </ul>
-                    <p className="mt-auto pt-6 text-sm text-muted-foreground">Status: [Concept / In progress] · Repository link: [add when available]</p>
+                    <p className="mt-auto pt-6 text-sm text-muted-foreground">Status: {i === 0 ? "Completed" : "In progress"}</p>
                   </div>
                 </article>
               );
@@ -165,9 +165,9 @@ export function Portfolio() {
           <p className="max-w-2xl text-lg text-muted-foreground">Open to connecting with instructors, classmates and internship reviewers. Reach out through any of the channels below.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             {[
-              { icon: Mail, label: "Email", value: "[your.email@example.com]", href: "mailto:your.email@example.com" },
-              { icon: Linkedin, label: "LinkedIn", value: "[linkedin.com/in/your-profile]", href: "https://www.linkedin.com/" },
-              { icon: Github, label: "GitHub", value: "[github.com/your-username]", href: "https://github.com/" },
+              { icon: Mail, label: "Email", value: "Syedaamna338@gmail.com", href: "mailto:Syedaamna338@gmail.com" },
+              { icon: Linkedin, label: "LinkedIn", value: "https://www.linkedin.com/in/syeda-amna-6121653ab?utm_source=share_via&utm_content=profile&utm_medium=member_android", href: "https://www.linkedin.com/in/syeda-amna-6121653ab?utm_source=share_via&utm_content=profile&utm_medium=member_android" },
+              { icon: Github, label: "GitHub", value: "https://github.com/Chirpiee", href: "https://github.com/Chirpiee" },
             ].map(({ icon: Icon, label, value, href }) => (
               <a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className={`${card} flex items-center gap-4 transition-colors hover:border-primary`}>
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground"><Icon className="h-5 w-5" aria-hidden /></span>
