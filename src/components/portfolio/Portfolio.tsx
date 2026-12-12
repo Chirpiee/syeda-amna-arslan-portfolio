@@ -2,9 +2,11 @@ import { useState } from "react";
 import { Menu, X, Shield, GraduationCap, BookOpen, Github, Linkedin, Mail, ArrowRight, Radar, Lock } from "lucide-react";
 import { profile, navItems, interests, skills, learning, projects } from "./data";
 
+const sectionPad = "py-20 sm:py-24";
+
 function Section({ id, title, eyebrow, children, muted }: { id: string; title: string; eyebrow: string; children: React.ReactNode; muted?: boolean }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={muted ? "bg-secondary/60 py-20" : "py-20"}>
+    <section id={id} aria-labelledby={`${id}-title`} className={muted ? `${sectionPad} bg-secondary/60` : sectionPad}>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <p className="font-display text-sm font-semibold uppercase tracking-widest text-primary">{eyebrow}</p>
         <h2 id={`${id}-title`} className="mt-2 font-display text-3xl font-bold sm:text-4xl">{title}</h2>
@@ -51,7 +53,7 @@ export function Portfolio() {
       <Header />
       <main id="main">
         <section id="home" aria-labelledby="home-title" className="bg-navy text-navy-foreground">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 sm:px-8 md:grid-cols-[1.4fr_1fr] md:py-32">
+          <div className={`mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 md:grid-cols-[1.4fr_1fr] ${sectionPad}`}>
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-accent/40 px-3 py-1 text-sm text-accent">
                 <span className="h-2 w-2 rounded-full bg-accent" aria-hidden /> {profile.program} · {profile.semester}
@@ -129,11 +131,11 @@ export function Portfolio() {
         </Section>
 
         <Section id="projects" eyebrow="What I'm building" title="Projects" muted>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid items-stretch gap-6 md:grid-cols-2">
             {projects.map((p, i) => {
               const Icon = i === 0 ? Radar : Lock;
               return (
-                <article key={p.title} className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg">
+                <article key={p.title} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:border-accent hover:shadow-xl hover:ring-2 hover:ring-accent/25">
                   <div className="flex items-center gap-4 bg-navy p-6 text-navy-foreground">
                     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent"><Icon className="h-6 w-6" aria-hidden /></span>
                     <div className="min-w-0">
