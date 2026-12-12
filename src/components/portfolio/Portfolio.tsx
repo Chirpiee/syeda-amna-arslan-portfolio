@@ -66,7 +66,7 @@ function BackToTop() {
       type="button"
       onClick={toTop}
       aria-label="Back to top"
-      className={`fixed bottom-5 right-5 z-50 grid h-12 w-12 place-items-center rounded-full border border-border bg-primary text-primary-foreground shadow-lg transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:bottom-8 sm:right-8 ${show ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"}`}
+      className={`fixed bottom-24 right-5 z-50 grid h-12 w-12 place-items-center rounded-full border border-border bg-primary text-primary-foreground shadow-lg transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:right-8 ${show ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"}`}
     >
       <ArrowUp className="h-5 w-5" aria-hidden />
     </button>
