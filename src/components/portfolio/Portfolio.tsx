@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Menu, X, Shield, GraduationCap, BookOpen, Github, Linkedin, Mail, ArrowRight, Award, Radar, Lock } from "lucide-react";
+import { Menu, X, Shield, GraduationCap, BookOpen, Github, Linkedin, Mail, ArrowRight, Radar, Lock } from "lucide-react";
 import { profile, navItems, interests, skills, learning, projects } from "./data";
 
 function Section({ id, title, eyebrow, children, muted }: { id: string; title: string; eyebrow: string; children: React.ReactNode; muted?: boolean }) {
@@ -151,13 +151,6 @@ export function Portfolio() {
                 </article>
               );
             })}
-          </div>
-        </Section>
-
-        <Section id="achievements" eyebrow="Recognition" title="Certifications & Achievements">
-          <div className={`${card} flex flex-col items-center py-12 text-center`}>
-            <Award className="h-10 w-10 text-primary" aria-hidden />
-            <p className="mt-4 max-w-md text-muted-foreground">No certifications listed yet. This space will be updated as I complete verified courses and achievements.</p>
           </div>
         </Section>
 
